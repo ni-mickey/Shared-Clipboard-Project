@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import http from 'http';
 import path from 'path';
 import { WebSocketServer, WebSocket } from 'ws';
+import { subscribeRoomClient, unsubscribeRoomClient } from './roomClients';
 import {
   createRoom,
   getActiveRoom,
@@ -106,21 +107,10 @@ wss.on('connection', (ws: WebSocket) => {
           ws.send(JSON.stringify({ type: 'error', message: 'Room not found or expired.' }));
           return;
         }
-        // A socket may rejoin or switch rooms. Remove its old subscription first
-        // so it cannot remain as a stale client in the previous room.
-        if (joinedSecret && joinedSecret !== room.secret) {
-          const previousClients = roomClients.get(joinedSecret);
-          previousClients?.delete(ws);
-          if (previousClients?.size === 0) {
-            roomClients.delete(joinedSecret);
-          }
-        }
-
+        // Move this socket's subscription atomically so it is not retained
+        // in a previous room after joining a different one.
+        subscribeRoomClient(roomClients, ws, joinedSecret, room.secret);
         joinedSecret = room.secret;
-        if (!roomClients.has(joinedSecret)) {
-          roomClients.set(joinedSecret, new Set());
-        }
-        roomClients.get(joinedSecret)!.add(ws);
         ws.send(JSON.stringify({ type: 'history', items: room.items }));
         return;
       }
@@ -192,12 +182,7 @@ wss.on('connection', (ws: WebSocket) => {
   });
 
   ws.on('close', () => {
-    if (joinedSecret && roomClients.has(joinedSecret)) {
-      roomClients.get(joinedSecret)!.delete(ws);
-      if (roomClients.get(joinedSecret)!.size === 0) {
-        roomClients.delete(joinedSecret);
-      }
-    }
+    unsubscribeRoomClient(roomClients, ws, joinedSecret);
   });
 });
 
