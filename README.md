@@ -2,97 +2,50 @@
 
 **Share. Sync. Collaborate.**
 
-A lightweight, real-time clipboard sharing application that lets you transfer text, links, code snippets, images, and files between devices through temporary rooms — without accounts, installations, or being on the same local network.
+A real-time clipboard sharing application for transferring text, links, code snippets, images and files between devices through temporary rooms.
 
 🌐 **Live Application:** [Shared Clipboard](https://shared-clipboard-6j6x.onrender.com/)
 
----
+## Features
 
-## ✨ Features
+- **Instant room creation** — Generate temporary rooms with unique eight-character access codes.
+- **No account required** — Join a room from another device using its access code.
+- **Real-time synchronization** — WebSocket updates keep connected participants in sync.
+- **Text and code sharing** — Share notes, links and code snippets.
+- **File and image sharing** — Upload documents and images up to 10 MB.
+- **Item ownership** — Participants can edit or delete their own text items.
+- **Automatic expiry** — Rooms expire between one hour and seven days.
+- **Responsive interface** — Desktop and mobile layouts.
 
-- **Instant Room Creation** — Create temporary sharing rooms with unique 8-character access codes (`XXXX-XXXX`).
-- **Zero-Login Access** — Join rooms from any device using a room code. No registration required.
-- **Real-Time Synchronization** — Changes and shared content are broadcast instantly across connected devices using WebSockets.
-- **Text & Code Sharing** — Share plain text, links, notes, and code snippets between devices.
-- **File & Image Sharing** — Upload images and documents up to `10 MB`, with inline image previews and downloadable attachments.
-- **Per-Device Ownership** — Edit or delete your own shared items while other participants' content remains read-only.
-- **Automatic Room Expiry** — Configure room lifespans from 1 hour up to 7 days, with automatic cleanup of expired rooms.
-- **Persistent Storage** — Room data survives server restarts through disk-based JSON persistence.
-- **Responsive Interface** — Designed for desktop and mobile, with a desktop sidebar and mobile bottom navigation.
+## Using the application
 
-## 🚀 Getting Started
+1. Open the live application on the first device.
+2. Create a room and share its access code.
+3. Open the application on another device and join using that code.
+4. Share text or upload a supported file.
 
-### Using the Live Application
+## Technology
 
-1. Open [Shared Clipboard](https://shared-clipboard-6j6x.onrender.com/) on your computer or mobile device.
-2. Optionally, open **Settings** to configure your display nickname and default room expiry.
-3. Select **Create Room** to generate a unique room access code.
-4. On another device, open the application and enter the same room code under **Join Room**.
-5. Start sharing content. Updates will appear across connected devices in real time.
-
-> **Note:** The application is hosted on Render's free tier. If the server has been inactive, its first request may take approximately 30 seconds while the service wakes up.
-
-### Running Locally
-
-**Prerequisites**
-- [Node.js](https://nodejs.org/) 
-- npm (included with Node.js)
-
-**Installation**
-
-```bash
-# Clone the repository
-git clone <repository-url>
-
-# Navigate into the project directory
-cd shared-clipboard
-
-# Install dependencies
-npm install
-```
-
-**Start the development server**
-
-```bash
-npm run dev
-```
-
-Open your browser and navigate to:
-
-```text
-http://localhost:3000
-```
-
-## 🛠️ Technology Stack
-
-| Component | Technologies |
+| Area | Technology |
 |---|---|
 | Backend | Node.js, TypeScript, Express 5 |
-| Real-Time Communication | WebSockets (`ws`) |
-| Frontend | HTML5, CSS3, Vanilla JavaScript |
-| Layout & Responsiveness | CSS Grid, Flexbox, Media Queries |
-| Storage | JSON-based disk persistence |
-| Deployment | Render |
+| Real-time communication | WebSockets (ws) |
+| Frontend | HTML, CSS and JavaScript |
+| Room storage | JSON file persistence |
+| Hosting | Render |
 
-## 📱 Designed for Multiple Devices
+## Operational notes
 
-Shared Clipboard is built around a simple idea: sharing content between devices should be effortless.
+Room data is persisted to the server's local data/rooms.json file. Persistence across host restarts depends on the deployment having a persistent disk mounted for that directory. Without one, local file data may be lost when the service is replaced or restarted.
 
-Whether you're transferring a code snippet from your phone to your computer, sharing a link with a colleague, or collaborating during a troubleshooting session, a temporary room provides a common space to exchange information.
+The room code is a bearer credential: anyone who knows it can join and access that room. Do not use rooms to share highly sensitive information.
 
-## 🔒 Room-Based Sharing
+## Project status
 
-- Rooms are accessed through unique secret codes.
-- Participants do not need personal accounts.
-- Shared content is available to connected room participants.
-- Rooms automatically expire according to their configured lifespan.
+The application includes room creation, joining, real-time sharing, item editing and deletion, file uploads, and automatic room expiry. Deployment health and storage persistence should be monitored in the hosting environment.
 
-## 📌 Project Status
+## Author
 
-**Live and deployed.**
+Developed by Mickoryn
 
-The application is currently available for use through the hosted version. Development and improvements may continue as the project evolves.
-
----
-
-*Built to make sharing between devices simpler.*
+© 2026 Mickoryn. All rights reserved.

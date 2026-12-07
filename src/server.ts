@@ -106,6 +106,16 @@ wss.on('connection', (ws: WebSocket) => {
           ws.send(JSON.stringify({ type: 'error', message: 'Room not found or expired.' }));
           return;
         }
+        // A socket may rejoin or switch rooms. Remove its old subscription first
+        // so it cannot remain as a stale client in the previous room.
+        if (joinedSecret && joinedSecret !== room.secret) {
+          const previousClients = roomClients.get(joinedSecret);
+          previousClients?.delete(ws);
+          if (previousClients?.size === 0) {
+            roomClients.delete(joinedSecret);
+          }
+        }
+
         joinedSecret = room.secret;
         if (!roomClients.has(joinedSecret)) {
           roomClients.set(joinedSecret, new Set());
