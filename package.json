@@ -1,8 +1,8 @@
 {
   "name": "shared-clipboard-project",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Real-time clipboard sharing between devices through temporary rooms.",
+  "main": "dist/server.js",
   "directories": {
     "doc": "docs"
   },
@@ -10,11 +10,11 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "tsx --test test/*.test.ts"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mistah-Vee/Shared-Clipboard-Project.git"
+    "url": "git+https://github.com/ni-mickey/Shared-Clipboard-Project.git"
   },
   "keywords": [],
   "type": "commonjs",
